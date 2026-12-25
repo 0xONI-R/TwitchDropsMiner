@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Баги апстрима / Upstream issues
+    url: https://github.com/DevilXD/TwitchDropsMiner/issues
+    about: Если проблема воспроизводится на оригинальном TwitchDropsMiner, сообщите о ней в апстрим.

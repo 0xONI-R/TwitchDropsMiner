@@ -1,0 +1,90 @@
+name: Баг / Bug report
+description: Что-то работает не так, как ожидалось
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. Перед созданием проверьте, что проблема воспроизводится на
+        [последнем релизе](https://github.com/0xONI-R/TwitchDropsMiner/releases) и что такого
+        issue ещё нет.
+
+        **Логи TDM:** запустите приложение с `--log -vvvv` (файл `log.txt` рядом с исполняемым
+        файлом) или с `--dump` (файл `dump.dat`). Файлы `settings.json`, `drops_scan.json` и
+        `games_catalogue.json` лежат там же. **`cookies.jar` не прикладывайте** - в нём данные
+        авторизации.
+  - type: input
+    id: version
+    attributes:
+      label: Версия сборки
+      description: "Заголовок окна, `--version` или имя архива (например, 16.2.6 или 16.2.6.abc1234)"
+      placeholder: "16.2.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Windows (portable EXE)
+        - Linux AppImage (x86_64)
+        - Linux AppImage (aarch64)
+        - Linux PyInstaller (x86_64)
+        - Linux PyInstaller (aarch64)
+        - macOS
+        - Из исходников (Python)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: ОС и версия
+      placeholder: "Windows 11 24H2 / Ubuntu 24.04 / Debian 13"
+    validations:
+      required: true
+  - type: dropdown
+    id: login
+    attributes:
+      label: Способ входа
+      options:
+        - Вход через браузер (Chrome / Edge / Brave)
+        - Запасной вход по коду (twitch.tv/activate)
+        - Был сохранённый cookies.jar, вход не требовался
+        - До входа дело не дошло (ошибка при запуске)
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: Что произошло
+      description: Опишите проблему и что вы ожидали увидеть.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги для воспроизведения
+      placeholder: |
+        1. Запустить ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи и файлы
+      description: Вставьте хвост `log.txt` (запуск с `--log -vvvv`) или приложите `dump.dat`. Уберите `cookies.jar`.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Проверил(а), что проблема есть на последнем релизе
+          required: true
+        - label: Поискал(а) похожие issue
+          required: true
+        - label: В логах нет `cookies.jar` и других данных авторизации
+          required: true
