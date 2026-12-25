@@ -1,0 +1,10 @@
+# Only the checks that point at real mistakes (syntax errors, undefined or unused
+# names). The rest of the legacy style issues are not enforced.
+target-version = "py310"
+line-length = 100
+
+[lint]
+select = ["E9", "F"]
+ignore = [
+    "E501",  # long lines are everywhere in the legacy code, not worth a churn
+]

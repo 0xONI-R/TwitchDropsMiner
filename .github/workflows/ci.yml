@@ -43,6 +43,49 @@ jobs:
             exit 1
           fi
 
+      - name: Compile all Python sources
+        run: python -m compileall -q .
+
+      - name: Lint (syntax errors, undefined names)
+        run: |
+          python -m pip install ruff==0.17.8
+          ruff check .
+
+  tests:
+    name: Smoke and unit tests
+    runs-on: ubuntu-latest
+    needs:
+      - validate
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{env.PYTHON_VERSION}}
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb python3-tk libgirepository1.0-dev gir1.2-ayatanaappindicator3-0.1 libayatana-appindicator3-1
+
+      - name: Install project dependencies
+        run: |
+          python3 -m pip install wheel
+          python3 -m pip install -r requirements.txt
+
+      - name: Smoke import (no network, no visible display)
+        run: |
+          xvfb-run -a python -c "
+          import gui, twitch, cache, channel, inventory, websocket, settings, ssl_setup, translate, utils, constants, version
+          print('smoke imports ok, version', version.__version__)
+          "
+
+      - name: Unit tests
+        run: xvfb-run -a python -m unittest discover -s tests -v
+
   windows:
     name: Windows
     runs-on: windows-latest
