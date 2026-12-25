@@ -77,13 +77,13 @@ class RegistryKey:
         try:
             value, value_type = reg.QueryValueEx(self._handle, name)
         except FileNotFoundError:
-            # TODO: consider returning None for missing values
+            # Raise instead of returning None, so a missing value can't be mistaken for empty
             raise ValueNotFound(name)
         return (ValueType(value_type), value)
 
-    def set(self, name: str, value_type: ValueType, value: Any) -> bool:
+    def set(self, name: str, value_type: ValueType, value: Any) -> None:
+        # SetValueEx raises OSError on failure, so there is no success flag to return
         reg.SetValueEx(self._handle, name, 0, value_type.value, value)
-        return True  # TODO: return False if the set operation fails
 
     def delete(self, name: str, *, silent: bool = False) -> bool:
         try:
