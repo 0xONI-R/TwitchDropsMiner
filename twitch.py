@@ -690,6 +690,11 @@ class Twitch:
         if name not in clients:
             raise ValueError(f"Unknown Twitch client: {name!r}")
         if name == self._client_type_name:
+            # already using this client, but the setting may still need persisting
+            # (the login flow switches clients with save=False first)
+            if save and self.settings.client_type != name:
+                self.settings.client_type = name
+                self.settings.save()
             return
         logger.info(f"Switching Twitch client: {self._client_type_name} -> {name}")
         self._client_type_name = name
