@@ -394,9 +394,11 @@ jobs:
 
             - Reference commit: `${{github.sha}}`
 
-            **What is new in 16.2.5** - the feeds are fetched from the renamed account:
+            **What is new in 16.2.6** - browser login, as in upstream:
 
-            - **Feed source fixed.** The games seed and the campaigns feed were fetched from the previous account name, which keeps answering only through a repository redirect; the account was renamed, and the old login is now free for anyone to claim. Both feeds point at the new location, so campaign discovery cannot be fed from a stranger's repository.
+            - **Browser login.** The application opens the Twitch login page in a real browser (Chrome, Edge or Brave) and reads the token from the redirect (implicit grant, `ANDROID_APP` client). If no browser is installed or it fails to start, the device code login at `twitch.tv/activate` takes over automatically, trying every known client in turn.
+            - **Upstream fixes.** Synced upstream fixes: cancelled requests are cancelled cleanly, channels dropped during a reload are no longer switched to, a clear error is shown when the lock file can't be opened, failed image downloads are retried instead of cached blank, excluded games are hidden in the inventory, the priority/exclude list only selects existing games, proxy validation survives an unparsable proxy URL, drop minutes no longer go negative, the 100% CPU hang on Linux from repeated truststore CApath setup is fixed, and the large-inventory BadAlloc crash (#1250) is fixed.
+            - **CI.** Every push now runs `compileall`, `ruff` and the unit tests.
 
             **Builds included:** Windows, Linux AppImage (x86_64, aarch64), Linux PyInstaller (x86_64, aarch64), with `SHA256SUMS.txt` covering all of them. This release has **no macOS build**: GitHub-hosted macOS runners are not being assigned right now (the job waits in the queue and is cancelled after 15 minutes) - the build returns as soon as they are available.
 
@@ -410,9 +412,11 @@ jobs:
 
             - Коммит-основа: `${{github.sha}}`
 
-            **Что нового в 16.2.5** — фиды тянутся с переименованного аккаунта:
+            **Что нового в 16.2.6** — вход через браузер, как в апстриме:
 
-            - **Источник фидов исправлен.** Список игр и список кампаний скачивались по прежнему имени аккаунта: оно отвечает только за счёт редиректа репозитория, а сам логин после переименования свободен и его может занять кто угодно. Оба адреса теперь указывают на новое имя, так что подсунуть приложению чужой `campaigns.json` через освободившийся логин больше нельзя.
+            - **Вход через браузер.** Приложение открывает страницу логина Twitch в настоящем браузере (Chrome, Edge или Brave) и забирает токен из адреса (implicit grant, клиент `ANDROID_APP`). Если браузер не установлен или не запустился, автоматически включается запасной вход по коду на `twitch.tv/activate` с перебором известных клиентов.
+            - **Фиксы апстрима.** Синхронизированы исправления апстрима: отменённые запросы отменяются корректно, на каналы, выпавшие при перезагрузке, приложение больше не переключается, при ошибке открытия lock-файла показывается понятное сообщение, неудачные загрузки картинок повторяются вместо кэширования пустой картинки, исключённые игры скрыты в инвентаре, список приоритетов/исключений выбирает только существующие игры, проверка прокси переживает неразбираемый URL, минуты дропа не уходят в минус, исправлен 100% CPU hang на Linux из-за повторной настройки CApath в truststore и падение BadAlloc на большом инвентаре (#1250).
+            - **CI.** Каждый пуш теперь прогоняет `compileall`, `ruff` и юнит-тесты.
 
             **В релизе:** Windows, Linux AppImage (x86_64, aarch64), Linux PyInstaller (x86_64, aarch64) и `SHA256SUMS.txt` с хэшами всех сборок. Сборки для macOS в этом релизе нет: GitHub сейчас не выдаёт hosted-раннеры macOS (джоба висит в очереди и отменяется через 15 минут) — она вернётся, как только их снова начнут выделять.
 
