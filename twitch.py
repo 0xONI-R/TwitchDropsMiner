@@ -6,6 +6,7 @@ import uuid
 import asyncio
 import logging
 from time import time
+from pathlib import Path
 from copy import deepcopy
 from itertools import chain
 from functools import partial
@@ -2114,7 +2115,7 @@ class Twitch:
             return seeded, seed_state
         term_index = int(seed_state.get("term_index") or 0) % len(terms)
         failures: int = 0
-        for _ in range(requests_budget):
+        for _attempt in range(requests_budget):
             term = terms[term_index]
             variables: JsonType = {
                 "platform": "web",
@@ -2333,7 +2334,6 @@ class Twitch:
         slice_size: int = max(0, int(self.settings.scan_catalogue_slice))
         if bootstrapping:
             slice_size = max(slice_size, int(self.settings.scan_bootstrap_slice))
-        known_dropper_after: str = isonow()[:10]  # ISO date, compared lexicographically
         recently_had_drops: str = (
             datetime.now(timezone.utc) - timedelta(days=SCAN_KNOWN_DROPPER_DAYS)
         ).strftime("%Y-%m-%d")
